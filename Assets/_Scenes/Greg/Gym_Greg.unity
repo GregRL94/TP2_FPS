@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 47292752}
   - component: {fileID: 47292753}
   - component: {fileID: 47292754}
+  - component: {fileID: 47292755}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -188,9 +189,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 47292748}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0b7fa73d78fdcf4dba93a6d872dba63, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d21698b29ca6834a8ab005b5a733e5f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonMovementController
+  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonController
   cameraPivot: {fileID: 1435324516}
   playerCamera: {fileID: 1076238158}
   mouseSensitivity: 0.1
@@ -217,6 +218,22 @@ MonoBehaviour:
     m_Bits: 8
   sprintFovBoost: 8
   fovSmoothing: 10
+--- !u!114 &47292755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47292748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3315c9d34a2463e4ca37c9e13cf82454, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonJump
+  jumpHeight: 1.2
+  timeToApex: 0.35
+  allowAirJumps: 0
+  maxAirJumps: 1
 --- !u!1 &767165851
 GameObject:
   m_ObjectHideFlags: 0

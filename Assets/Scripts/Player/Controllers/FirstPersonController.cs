@@ -16,7 +16,7 @@ using UnityEngine.InputSystem;
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(CharacterController))]
-public class FirstPersonMovementController : MonoBehaviour
+public class FirstPersonController : MonoBehaviour
 {
     #region Inspector
 
@@ -80,6 +80,16 @@ public class FirstPersonMovementController : MonoBehaviour
     public Vector3 HorizontalVelocity => horizontalVelocity;
 
     /// <summary>
+    /// Gravity in units/sec² (negative = down). Exposed so an optional jump script
+    /// can derive it from jump height and time to apex.
+    /// </summary>
+    public float Gravity
+    {
+        get => gravity;
+        set => gravity = value;
+    }
+
+    /// <summary>
     /// Vertical velocity in units/sec. A jump script can set this directly
     /// (e.g. controller.VerticalVelocity = jumpSpeed).
     /// </summary>
@@ -122,7 +132,7 @@ public class FirstPersonMovementController : MonoBehaviour
 
         if (cameraPivot == null)
         {
-            Debug.LogError($"{nameof(FirstPersonMovementController)} on '{name}': assign a Camera Pivot.", this);
+            Debug.LogError($"{nameof(FirstPersonController)} on '{name}': assign a Camera Pivot.", this);
             enabled = false;
             return;
         }
