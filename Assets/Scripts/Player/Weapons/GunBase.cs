@@ -9,7 +9,6 @@ public class GunBase : MonoBehaviour
     [SerializeField] protected int _ammoPerMagazine;
     [SerializeField] protected float _reloadTime;
     [SerializeField] protected float _dispersion = 0f;
-    [SerializeField] protected bool _isAutomatic = false;
 
     [Header("Bullet Settings")]
     [SerializeField] protected GameObject _bulletPrefab;
@@ -22,6 +21,7 @@ public class GunBase : MonoBehaviour
     protected int _currentAmmo;
     protected float _nextFireTimer;
     protected float _reloadTimer;
+    protected bool _isReloading;
 
     private void Awake()
     {
@@ -43,9 +43,16 @@ public class GunBase : MonoBehaviour
 
     protected void StartReload()
     {
+        if (_currentMagazines <= 0)
+        {
+            Debug.Log("Out of magazines! Cannot reload.");
+            return;
+        }
+
         Debug.Log("Reloading...");
         _reloadTimer = _reloadTime;
         _currentMagazines--;
+        _isReloading = true;
     }
 
     protected void UpdateReload()
@@ -58,6 +65,7 @@ public class GunBase : MonoBehaviour
                 Debug.Log("Reloaded!");
                 _currentAmmo = _ammoPerMagazine;
                 Debug.Log($"Current Ammo: {_currentAmmo}, Current Magazines: {_currentMagazines}");
+                _isReloading = false;
             }
         }
     }
@@ -72,6 +80,14 @@ public class GunBase : MonoBehaviour
 
     protected virtual void Fire()
     {
+        if (_isReloading) { return; }
+
+        if (_currentAmmo <= 0 && _currentMagazines > 0)
+        {
+            Debug.Log("Out of ammo! Auto reloading !");
+            StartReload();
+            return;
+        }
         // Implement firing logic in derived classes
     }
 
@@ -98,24 +114,31 @@ public class GunBase : MonoBehaviour
         _currentMagazines = Mathf.Min(_currentMagazines + magazines, _maxMagazines);
     }
 
-    protected virtual void SubscribeInput(bool enable)
+    protected virtual void SubscribeInputs(bool enable)
     {
         // Implement input subscription logic in derived classes
     }
 
     protected void OnEnable()
     {
-        SubscribeInput(true);
+        _nextFireTimer = 0f;
+        SubscribeInputs(true);
     }
 
     protected void OnDisable()
     {
-        SubscribeInput(false);
+        if (_isReloading)
+        {
+            _isReloading = false;
+            _reloadTimer = 0f;
+            _currentMagazines++; // Refund the magazine since reload was interrupted
+        }
+        SubscribeInputs(false);
     }
 
     protected void OnDestroy()
     {
-        SubscribeInput(false);
+        SubscribeInputs(false);
         _inputActions.Dispose();
     }
 }

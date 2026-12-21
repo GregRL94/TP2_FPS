@@ -6,6 +6,7 @@ public class GunShotgun : GunBase
 
     protected override void Fire()
     {
+        base.Fire();
         if (_nextFireTimer <= 0 && _currentAmmo > 0)
         {
             Debug.Log("Firing !");
@@ -19,18 +20,18 @@ public class GunShotgun : GunBase
         }
     }
 
-    protected override void SubscribeInput(bool enable)
+    protected override void SubscribeInputs(bool enable)
     {
         if (enable)
         {
             _inputActions.Player.Enable();
             _inputActions.Player.Attack.performed += ctx => Fire();
-            //_inputActions.Player.Reload.performed += ctx => StartReload();
+            _inputActions.Player.Reload.performed += ctx => StartReload();
         }
         else
         {
             _inputActions.Player.Attack.performed -= ctx => Fire();
-            //_inputActions.Player.Reload.performed -= ctx => StartReload();
+            _inputActions.Player.Reload.performed -= ctx => StartReload();
             _inputActions.Player.Disable();
         }
     }
