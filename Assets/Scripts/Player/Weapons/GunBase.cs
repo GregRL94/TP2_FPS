@@ -23,14 +23,19 @@ public class GunBase : MonoBehaviour
     protected float _nextFireTimer;
     protected float _reloadTimer;
 
-    private void Start()
+    private void Awake()
     {
         _inputActions = new InputSystem_Actions();
-        _currentMagazines = _maxMagazines;
-        _currentAmmo = _ammoPerMagazine;
     }
 
-    private void Update()
+    private void Start()
+    {        
+        _currentMagazines = _maxMagazines;
+        _currentAmmo = _ammoPerMagazine;
+        Debug.Log("Initialized");
+    }
+
+    protected virtual void Update()
     {
         UpdateFireTimer();
         UpdateReload();
@@ -52,6 +57,7 @@ public class GunBase : MonoBehaviour
             {
                 Debug.Log("Reloaded!");
                 _currentAmmo = _ammoPerMagazine;
+                Debug.Log($"Current Ammo: {_currentAmmo}, Current Magazines: {_currentMagazines}");
             }
         }
     }
@@ -66,15 +72,10 @@ public class GunBase : MonoBehaviour
 
     protected virtual void Fire()
     {
-        if (_nextFireTimer <= 0 && _currentAmmo > 0)
-        {
-            _nextFireTimer = 1f / _fireRate;
-            InstantiateProjectiles();
-            _currentAmmo--;
-        }
+        // Implement firing logic in derived classes
     }
 
-    protected virtual void InstantiateProjectiles()
+    protected virtual void InstantiateProjectile()
     {
         Quaternion rotation = _shootingPoint.rotation;
         if (_dispersion != 0)
@@ -99,7 +100,7 @@ public class GunBase : MonoBehaviour
 
     protected virtual void SubscribeInput(bool enable)
     {
-        // Subscribe to input events here
+        // Implement input subscription logic in derived classes
     }
 
     protected void OnEnable()
