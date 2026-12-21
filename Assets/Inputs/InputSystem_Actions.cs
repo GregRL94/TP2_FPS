@@ -165,7 +165,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""Ability1"",
+                    ""name"": ""Revolver"",
                     ""type"": ""Button"",
                     ""id"": ""00b22109-fd89-40ee-b1e4-f4c6f37a45d4"",
                     ""expectedControlType"": """",
@@ -174,7 +174,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Ability2"",
+                    ""name"": ""AR"",
                     ""type"": ""Button"",
                     ""id"": ""8444bb68-36b2-461c-bbe9-fbcdde69c7dc"",
                     ""expectedControlType"": """",
@@ -183,7 +183,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Ability3"",
+                    ""name"": ""Shotgun"",
                     ""type"": ""Button"",
                     ""id"": ""deb6feeb-ac73-4734-92b9-917e5f1faaae"",
                     ""expectedControlType"": """",
@@ -192,7 +192,16 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Ability4"",
+                    ""name"": ""Telekinesis"",
+                    ""type"": ""Button"",
+                    ""id"": ""cf0eab97-e6f1-4faf-92bc-3015a55b40e8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Shield"",
                     ""type"": ""Button"",
                     ""id"": ""1213f746-46ed-4ea6-b89b-182d83013268"",
                     ""expectedControlType"": """",
@@ -201,18 +210,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Ability5"",
+                    ""name"": ""Reload"",
                     ""type"": ""Button"",
-                    ""id"": ""d5989d5d-6a82-4673-9385-975ccc4a7cb6"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Ability6"",
-                    ""type"": ""Button"",
-                    ""id"": ""be32dca7-44e7-4a9b-bb92-2254a484bfcc"",
+                    ""id"": ""77131828-8692-4cae-9a24-984bace896da"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -600,8 +600,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/1"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Ability1"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Revolver"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -611,8 +611,8 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Ability2"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""AR"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -622,41 +622,41 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""path"": ""<Keyboard>/3"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Ability3"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Shotgun"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
                     ""id"": ""29184484-8d42-49d7-aa5b-4daca8c34bef"",
-                    ""path"": ""<Keyboard>/4"",
+                    ""path"": ""<Mouse>/rightButton"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Ability4"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Shield"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""fcc4676e-1810-4813-8a3c-ad251090f64e"",
-                    ""path"": ""<Keyboard>/5"",
+                    ""id"": ""50cc3f1e-a1a0-4c86-a5de-8d82c6795e83"",
+                    ""path"": ""<Keyboard>/r"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Ability5"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Reload"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""854545e1-5477-4544-ae85-e2808826019a"",
-                    ""path"": ""<Keyboard>/6"",
+                    ""id"": ""7a081e4a-61a1-40ae-a800-89674ce7be15"",
+                    ""path"": ""<Keyboard>/f"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Ability6"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Telekinesis"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1252,12 +1252,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_AbilitySwitch = m_Player.FindAction("AbilitySwitch", throwIfNotFound: true);
-        m_Player_Ability1 = m_Player.FindAction("Ability1", throwIfNotFound: true);
-        m_Player_Ability2 = m_Player.FindAction("Ability2", throwIfNotFound: true);
-        m_Player_Ability3 = m_Player.FindAction("Ability3", throwIfNotFound: true);
-        m_Player_Ability4 = m_Player.FindAction("Ability4", throwIfNotFound: true);
-        m_Player_Ability5 = m_Player.FindAction("Ability5", throwIfNotFound: true);
-        m_Player_Ability6 = m_Player.FindAction("Ability6", throwIfNotFound: true);
+        m_Player_Revolver = m_Player.FindAction("Revolver", throwIfNotFound: true);
+        m_Player_AR = m_Player.FindAction("AR", throwIfNotFound: true);
+        m_Player_Shotgun = m_Player.FindAction("Shotgun", throwIfNotFound: true);
+        m_Player_Telekinesis = m_Player.FindAction("Telekinesis", throwIfNotFound: true);
+        m_Player_Shield = m_Player.FindAction("Shield", throwIfNotFound: true);
+        m_Player_Reload = m_Player.FindAction("Reload", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1359,12 +1359,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_AbilitySwitch;
-    private readonly InputAction m_Player_Ability1;
-    private readonly InputAction m_Player_Ability2;
-    private readonly InputAction m_Player_Ability3;
-    private readonly InputAction m_Player_Ability4;
-    private readonly InputAction m_Player_Ability5;
-    private readonly InputAction m_Player_Ability6;
+    private readonly InputAction m_Player_Revolver;
+    private readonly InputAction m_Player_AR;
+    private readonly InputAction m_Player_Shotgun;
+    private readonly InputAction m_Player_Telekinesis;
+    private readonly InputAction m_Player_Shield;
+    private readonly InputAction m_Player_Reload;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1409,29 +1409,29 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @AbilitySwitch => m_Wrapper.m_Player_AbilitySwitch;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Ability1".
+        /// Provides access to the underlying input action "Player/Revolver".
         /// </summary>
-        public InputAction @Ability1 => m_Wrapper.m_Player_Ability1;
+        public InputAction @Revolver => m_Wrapper.m_Player_Revolver;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Ability2".
+        /// Provides access to the underlying input action "Player/AR".
         /// </summary>
-        public InputAction @Ability2 => m_Wrapper.m_Player_Ability2;
+        public InputAction @AR => m_Wrapper.m_Player_AR;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Ability3".
+        /// Provides access to the underlying input action "Player/Shotgun".
         /// </summary>
-        public InputAction @Ability3 => m_Wrapper.m_Player_Ability3;
+        public InputAction @Shotgun => m_Wrapper.m_Player_Shotgun;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Ability4".
+        /// Provides access to the underlying input action "Player/Telekinesis".
         /// </summary>
-        public InputAction @Ability4 => m_Wrapper.m_Player_Ability4;
+        public InputAction @Telekinesis => m_Wrapper.m_Player_Telekinesis;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Ability5".
+        /// Provides access to the underlying input action "Player/Shield".
         /// </summary>
-        public InputAction @Ability5 => m_Wrapper.m_Player_Ability5;
+        public InputAction @Shield => m_Wrapper.m_Player_Shield;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Ability6".
+        /// Provides access to the underlying input action "Player/Reload".
         /// </summary>
-        public InputAction @Ability6 => m_Wrapper.m_Player_Ability6;
+        public InputAction @Reload => m_Wrapper.m_Player_Reload;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1482,24 +1482,24 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @AbilitySwitch.started += instance.OnAbilitySwitch;
             @AbilitySwitch.performed += instance.OnAbilitySwitch;
             @AbilitySwitch.canceled += instance.OnAbilitySwitch;
-            @Ability1.started += instance.OnAbility1;
-            @Ability1.performed += instance.OnAbility1;
-            @Ability1.canceled += instance.OnAbility1;
-            @Ability2.started += instance.OnAbility2;
-            @Ability2.performed += instance.OnAbility2;
-            @Ability2.canceled += instance.OnAbility2;
-            @Ability3.started += instance.OnAbility3;
-            @Ability3.performed += instance.OnAbility3;
-            @Ability3.canceled += instance.OnAbility3;
-            @Ability4.started += instance.OnAbility4;
-            @Ability4.performed += instance.OnAbility4;
-            @Ability4.canceled += instance.OnAbility4;
-            @Ability5.started += instance.OnAbility5;
-            @Ability5.performed += instance.OnAbility5;
-            @Ability5.canceled += instance.OnAbility5;
-            @Ability6.started += instance.OnAbility6;
-            @Ability6.performed += instance.OnAbility6;
-            @Ability6.canceled += instance.OnAbility6;
+            @Revolver.started += instance.OnRevolver;
+            @Revolver.performed += instance.OnRevolver;
+            @Revolver.canceled += instance.OnRevolver;
+            @AR.started += instance.OnAR;
+            @AR.performed += instance.OnAR;
+            @AR.canceled += instance.OnAR;
+            @Shotgun.started += instance.OnShotgun;
+            @Shotgun.performed += instance.OnShotgun;
+            @Shotgun.canceled += instance.OnShotgun;
+            @Telekinesis.started += instance.OnTelekinesis;
+            @Telekinesis.performed += instance.OnTelekinesis;
+            @Telekinesis.canceled += instance.OnTelekinesis;
+            @Shield.started += instance.OnShield;
+            @Shield.performed += instance.OnShield;
+            @Shield.canceled += instance.OnShield;
+            @Reload.started += instance.OnReload;
+            @Reload.performed += instance.OnReload;
+            @Reload.canceled += instance.OnReload;
         }
 
         /// <summary>
@@ -1535,24 +1535,24 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @AbilitySwitch.started -= instance.OnAbilitySwitch;
             @AbilitySwitch.performed -= instance.OnAbilitySwitch;
             @AbilitySwitch.canceled -= instance.OnAbilitySwitch;
-            @Ability1.started -= instance.OnAbility1;
-            @Ability1.performed -= instance.OnAbility1;
-            @Ability1.canceled -= instance.OnAbility1;
-            @Ability2.started -= instance.OnAbility2;
-            @Ability2.performed -= instance.OnAbility2;
-            @Ability2.canceled -= instance.OnAbility2;
-            @Ability3.started -= instance.OnAbility3;
-            @Ability3.performed -= instance.OnAbility3;
-            @Ability3.canceled -= instance.OnAbility3;
-            @Ability4.started -= instance.OnAbility4;
-            @Ability4.performed -= instance.OnAbility4;
-            @Ability4.canceled -= instance.OnAbility4;
-            @Ability5.started -= instance.OnAbility5;
-            @Ability5.performed -= instance.OnAbility5;
-            @Ability5.canceled -= instance.OnAbility5;
-            @Ability6.started -= instance.OnAbility6;
-            @Ability6.performed -= instance.OnAbility6;
-            @Ability6.canceled -= instance.OnAbility6;
+            @Revolver.started -= instance.OnRevolver;
+            @Revolver.performed -= instance.OnRevolver;
+            @Revolver.canceled -= instance.OnRevolver;
+            @AR.started -= instance.OnAR;
+            @AR.performed -= instance.OnAR;
+            @AR.canceled -= instance.OnAR;
+            @Shotgun.started -= instance.OnShotgun;
+            @Shotgun.performed -= instance.OnShotgun;
+            @Shotgun.canceled -= instance.OnShotgun;
+            @Telekinesis.started -= instance.OnTelekinesis;
+            @Telekinesis.performed -= instance.OnTelekinesis;
+            @Telekinesis.canceled -= instance.OnTelekinesis;
+            @Shield.started -= instance.OnShield;
+            @Shield.performed -= instance.OnShield;
+            @Shield.canceled -= instance.OnShield;
+            @Reload.started -= instance.OnReload;
+            @Reload.performed -= instance.OnReload;
+            @Reload.canceled -= instance.OnReload;
         }
 
         /// <summary>
@@ -1910,47 +1910,47 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAbilitySwitch(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Ability1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Revolver" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbility1(InputAction.CallbackContext context);
+        void OnRevolver(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Ability2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "AR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbility2(InputAction.CallbackContext context);
+        void OnAR(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Ability3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Shotgun" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbility3(InputAction.CallbackContext context);
+        void OnShotgun(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Ability4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Telekinesis" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbility4(InputAction.CallbackContext context);
+        void OnTelekinesis(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Ability5" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Shield" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbility5(InputAction.CallbackContext context);
+        void OnShield(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Ability6" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Reload" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbility6(InputAction.CallbackContext context);
+        void OnReload(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

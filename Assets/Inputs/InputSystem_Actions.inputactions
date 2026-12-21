@@ -79,7 +79,7 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Ability1",
+                    "name": "Revolver",
                     "type": "Button",
                     "id": "00b22109-fd89-40ee-b1e4-f4c6f37a45d4",
                     "expectedControlType": "",
@@ -88,7 +88,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Ability2",
+                    "name": "AR",
                     "type": "Button",
                     "id": "8444bb68-36b2-461c-bbe9-fbcdde69c7dc",
                     "expectedControlType": "",
@@ -97,7 +97,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Ability3",
+                    "name": "Shotgun",
                     "type": "Button",
                     "id": "deb6feeb-ac73-4734-92b9-917e5f1faaae",
                     "expectedControlType": "",
@@ -106,7 +106,16 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Ability4",
+                    "name": "Telekinesis",
+                    "type": "Button",
+                    "id": "cf0eab97-e6f1-4faf-92bc-3015a55b40e8",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Shield",
                     "type": "Button",
                     "id": "1213f746-46ed-4ea6-b89b-182d83013268",
                     "expectedControlType": "",
@@ -115,18 +124,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Ability5",
+                    "name": "Reload",
                     "type": "Button",
-                    "id": "d5989d5d-6a82-4673-9385-975ccc4a7cb6",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "Ability6",
-                    "type": "Button",
-                    "id": "be32dca7-44e7-4a9b-bb92-2254a484bfcc",
+                    "id": "77131828-8692-4cae-9a24-984bace896da",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -514,8 +514,8 @@
                     "path": "<Keyboard>/1",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Ability1",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Revolver",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -525,8 +525,8 @@
                     "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Ability2",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "AR",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -536,41 +536,41 @@
                     "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Ability3",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Shotgun",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "29184484-8d42-49d7-aa5b-4daca8c34bef",
-                    "path": "<Keyboard>/4",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Ability4",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Shield",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "fcc4676e-1810-4813-8a3c-ad251090f64e",
-                    "path": "<Keyboard>/5",
+                    "id": "50cc3f1e-a1a0-4c86-a5de-8d82c6795e83",
+                    "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Ability5",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Reload",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "854545e1-5477-4544-ae85-e2808826019a",
-                    "path": "<Keyboard>/6",
+                    "id": "7a081e4a-61a1-40ae-a800-89674ce7be15",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Ability6",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Telekinesis",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
