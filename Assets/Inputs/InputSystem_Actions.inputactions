@@ -70,7 +70,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AbilitySwitch",
+                    "name": "ChangeGun",
                     "type": "Value",
                     "id": "7f08a81b-0ddb-4e67-b53f-e2424876bd82",
                     "expectedControlType": "Vector2",
@@ -88,18 +88,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "AR",
+                    "name": "Shotgun",
                     "type": "Button",
-                    "id": "8444bb68-36b2-461c-bbe9-fbcdde69c7dc",
+                    "id": "deb6feeb-ac73-4734-92b9-917e5f1faaae",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Shotgun",
+                    "name": "AR",
                     "type": "Button",
-                    "id": "deb6feeb-ac73-4734-92b9-917e5f1faaae",
+                    "id": "8444bb68-36b2-461c-bbe9-fbcdde69c7dc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -482,7 +482,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AbilitySwitch",
+                    "action": "ChangeGun",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
@@ -493,7 +493,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "AbilitySwitch",
+                    "action": "ChangeGun",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -504,7 +504,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "AbilitySwitch",
+                    "action": "ChangeGun",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
@@ -522,7 +522,7 @@
                 {
                     "name": "",
                     "id": "395fc135-819e-4b47-a0ce-7547c40e1e32",
-                    "path": "<Keyboard>/2",
+                    "path": "<Keyboard>/3",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -533,7 +533,7 @@
                 {
                     "name": "",
                     "id": "decc7e44-754d-4c3d-92cc-f5a8c7c7f1f4",
-                    "path": "<Keyboard>/3",
+                    "path": "<Keyboard>/2",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",

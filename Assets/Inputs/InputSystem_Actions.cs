@@ -156,7 +156,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AbilitySwitch"",
+                    ""name"": ""ChangeGun"",
                     ""type"": ""Value"",
                     ""id"": ""7f08a81b-0ddb-4e67-b53f-e2424876bd82"",
                     ""expectedControlType"": ""Vector2"",
@@ -174,18 +174,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""AR"",
+                    ""name"": ""Shotgun"",
                     ""type"": ""Button"",
-                    ""id"": ""8444bb68-36b2-461c-bbe9-fbcdde69c7dc"",
+                    ""id"": ""deb6feeb-ac73-4734-92b9-917e5f1faaae"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Shotgun"",
+                    ""name"": ""AR"",
                     ""type"": ""Button"",
-                    ""id"": ""deb6feeb-ac73-4734-92b9-917e5f1faaae"",
+                    ""id"": ""8444bb68-36b2-461c-bbe9-fbcdde69c7dc"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -568,7 +568,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AbilitySwitch"",
+                    ""action"": ""ChangeGun"",
                     ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
@@ -579,7 +579,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""AbilitySwitch"",
+                    ""action"": ""ChangeGun"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -590,7 +590,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""AbilitySwitch"",
+                    ""action"": ""ChangeGun"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 },
@@ -608,7 +608,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""395fc135-819e-4b47-a0ce-7547c40e1e32"",
-                    ""path"": ""<Keyboard>/2"",
+                    ""path"": ""<Keyboard>/3"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
@@ -619,7 +619,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""decc7e44-754d-4c3d-92cc-f5a8c7c7f1f4"",
-                    ""path"": ""<Keyboard>/3"",
+                    ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
@@ -1251,10 +1251,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Crouch = m_Player.FindAction("Crouch", throwIfNotFound: true);
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
-        m_Player_AbilitySwitch = m_Player.FindAction("AbilitySwitch", throwIfNotFound: true);
+        m_Player_ChangeGun = m_Player.FindAction("ChangeGun", throwIfNotFound: true);
         m_Player_Revolver = m_Player.FindAction("Revolver", throwIfNotFound: true);
-        m_Player_AR = m_Player.FindAction("AR", throwIfNotFound: true);
         m_Player_Shotgun = m_Player.FindAction("Shotgun", throwIfNotFound: true);
+        m_Player_AR = m_Player.FindAction("AR", throwIfNotFound: true);
         m_Player_Telekinesis = m_Player.FindAction("Telekinesis", throwIfNotFound: true);
         m_Player_Shield = m_Player.FindAction("Shield", throwIfNotFound: true);
         m_Player_Reload = m_Player.FindAction("Reload", throwIfNotFound: true);
@@ -1358,10 +1358,10 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Crouch;
     private readonly InputAction m_Player_Jump;
     private readonly InputAction m_Player_Sprint;
-    private readonly InputAction m_Player_AbilitySwitch;
+    private readonly InputAction m_Player_ChangeGun;
     private readonly InputAction m_Player_Revolver;
-    private readonly InputAction m_Player_AR;
     private readonly InputAction m_Player_Shotgun;
+    private readonly InputAction m_Player_AR;
     private readonly InputAction m_Player_Telekinesis;
     private readonly InputAction m_Player_Shield;
     private readonly InputAction m_Player_Reload;
@@ -1405,21 +1405,21 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Sprint => m_Wrapper.m_Player_Sprint;
         /// <summary>
-        /// Provides access to the underlying input action "Player/AbilitySwitch".
+        /// Provides access to the underlying input action "Player/ChangeGun".
         /// </summary>
-        public InputAction @AbilitySwitch => m_Wrapper.m_Player_AbilitySwitch;
+        public InputAction @ChangeGun => m_Wrapper.m_Player_ChangeGun;
         /// <summary>
         /// Provides access to the underlying input action "Player/Revolver".
         /// </summary>
         public InputAction @Revolver => m_Wrapper.m_Player_Revolver;
         /// <summary>
-        /// Provides access to the underlying input action "Player/AR".
-        /// </summary>
-        public InputAction @AR => m_Wrapper.m_Player_AR;
-        /// <summary>
         /// Provides access to the underlying input action "Player/Shotgun".
         /// </summary>
         public InputAction @Shotgun => m_Wrapper.m_Player_Shotgun;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/AR".
+        /// </summary>
+        public InputAction @AR => m_Wrapper.m_Player_AR;
         /// <summary>
         /// Provides access to the underlying input action "Player/Telekinesis".
         /// </summary>
@@ -1479,18 +1479,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
-            @AbilitySwitch.started += instance.OnAbilitySwitch;
-            @AbilitySwitch.performed += instance.OnAbilitySwitch;
-            @AbilitySwitch.canceled += instance.OnAbilitySwitch;
+            @ChangeGun.started += instance.OnChangeGun;
+            @ChangeGun.performed += instance.OnChangeGun;
+            @ChangeGun.canceled += instance.OnChangeGun;
             @Revolver.started += instance.OnRevolver;
             @Revolver.performed += instance.OnRevolver;
             @Revolver.canceled += instance.OnRevolver;
-            @AR.started += instance.OnAR;
-            @AR.performed += instance.OnAR;
-            @AR.canceled += instance.OnAR;
             @Shotgun.started += instance.OnShotgun;
             @Shotgun.performed += instance.OnShotgun;
             @Shotgun.canceled += instance.OnShotgun;
+            @AR.started += instance.OnAR;
+            @AR.performed += instance.OnAR;
+            @AR.canceled += instance.OnAR;
             @Telekinesis.started += instance.OnTelekinesis;
             @Telekinesis.performed += instance.OnTelekinesis;
             @Telekinesis.canceled += instance.OnTelekinesis;
@@ -1532,18 +1532,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
-            @AbilitySwitch.started -= instance.OnAbilitySwitch;
-            @AbilitySwitch.performed -= instance.OnAbilitySwitch;
-            @AbilitySwitch.canceled -= instance.OnAbilitySwitch;
+            @ChangeGun.started -= instance.OnChangeGun;
+            @ChangeGun.performed -= instance.OnChangeGun;
+            @ChangeGun.canceled -= instance.OnChangeGun;
             @Revolver.started -= instance.OnRevolver;
             @Revolver.performed -= instance.OnRevolver;
             @Revolver.canceled -= instance.OnRevolver;
-            @AR.started -= instance.OnAR;
-            @AR.performed -= instance.OnAR;
-            @AR.canceled -= instance.OnAR;
             @Shotgun.started -= instance.OnShotgun;
             @Shotgun.performed -= instance.OnShotgun;
             @Shotgun.canceled -= instance.OnShotgun;
+            @AR.started -= instance.OnAR;
+            @AR.performed -= instance.OnAR;
+            @AR.canceled -= instance.OnAR;
             @Telekinesis.started -= instance.OnTelekinesis;
             @Telekinesis.performed -= instance.OnTelekinesis;
             @Telekinesis.canceled -= instance.OnTelekinesis;
@@ -1903,12 +1903,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSprint(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "AbilitySwitch" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "ChangeGun" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAbilitySwitch(InputAction.CallbackContext context);
+        void OnChangeGun(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Revolver" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -1917,19 +1917,19 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRevolver(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "AR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnAR(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "Shotgun" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnShotgun(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "AR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAR(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Telekinesis" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
