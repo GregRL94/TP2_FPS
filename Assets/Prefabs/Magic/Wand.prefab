@@ -162,7 +162,7 @@ MonoBehaviour:
   _reloadTime: 1.5
   _dispersion: 0.5
   _bulletPrefab: {fileID: 6775721723563934802, guid: 93bc7ba7400831f4ab634c112f68ac5c, type: 3}
-  _bulletLifetime: 3
+  _bulletLifetime: 1
   _bulletSpeed: 20
   _bulletDamage: 1
 --- !u!114 &7521517390884741886
@@ -184,7 +184,7 @@ MonoBehaviour:
   _reloadTime: 5
   _dispersion: 10
   _bulletPrefab: {fileID: 6775721723563934802, guid: 93bc7ba7400831f4ab634c112f68ac5c, type: 3}
-  _bulletLifetime: 1
+  _bulletLifetime: 0.5
   _bulletSpeed: 20
   _bulletDamage: 1
   _pelletsPerShot: 10
@@ -207,7 +207,7 @@ MonoBehaviour:
   _reloadTime: 3
   _dispersion: 1.5
   _bulletPrefab: {fileID: 6775721723563934802, guid: 93bc7ba7400831f4ab634c112f68ac5c, type: 3}
-  _bulletLifetime: 5
+  _bulletLifetime: 2
   _bulletSpeed: 30
   _bulletDamage: 1
 --- !u!114 &2282925680547088790

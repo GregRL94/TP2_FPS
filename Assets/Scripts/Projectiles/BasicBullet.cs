@@ -29,12 +29,12 @@ public class BasicBullet : MonoBehaviour, IProjectile
 
     private void OnTriggerEnter(Collider other)
     {
-        IDamageable damageable = other.GetComponent<IDamageable>();
-        if (damageable != null)
+        if (other.CompareTag("Projectile")) { return; }
+        if (other.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
             damageable.TakeDamage(_damage);
-            Destroy(gameObject);
         }
+        Destroy(gameObject);
     }
 
     public void Initialize(float speed, float lifetime, float damage)
