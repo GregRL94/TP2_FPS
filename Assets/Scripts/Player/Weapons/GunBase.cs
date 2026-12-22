@@ -32,6 +32,7 @@ public class GunBase : MonoBehaviour
     {        
         _currentMagazines = _maxMagazines;
         _currentAmmo = _ammoPerMagazine;
+        MainDisplay.Instance.UpdateAmmoDisplay(_currentAmmo, _ammoPerMagazine, _currentMagazines);
         Debug.Log("Initialized");
     }
 
@@ -53,6 +54,8 @@ public class GunBase : MonoBehaviour
         _reloadTimer = _reloadTime;
         _currentMagazines--;
         _isReloading = true;
+        MainDisplay.Instance.UpdateAmmoDisplay(_currentAmmo, _ammoPerMagazine, _currentMagazines);
+        MainDisplay.Instance.UpdateReloadingMessage(_isReloading);
     }
 
     protected void UpdateReload()
@@ -66,6 +69,8 @@ public class GunBase : MonoBehaviour
                 _currentAmmo = _ammoPerMagazine;
                 Debug.Log($"Current Ammo: {_currentAmmo}, Current Magazines: {_currentMagazines}");
                 _isReloading = false;
+                MainDisplay.Instance.UpdateAmmoDisplay(_currentAmmo, _ammoPerMagazine, _currentMagazines);
+                MainDisplay.Instance.UpdateReloadingMessage(_isReloading);
             }
         }
     }
@@ -114,6 +119,7 @@ public class GunBase : MonoBehaviour
     {
         _currentMagazines = Mathf.Min(_currentMagazines + magazines, _maxMagazines);
         Debug.Log($"Restocked magazines. Current Magazines: {_currentMagazines}");
+        MainDisplay.Instance.UpdateAmmoDisplay(_currentAmmo, _ammoPerMagazine, _currentMagazines);
     }
 
     protected virtual void SubscribeInputs(bool enable)
@@ -124,6 +130,8 @@ public class GunBase : MonoBehaviour
     protected void OnEnable()
     {
         _nextFireTimer = 0f;
+        MainDisplay.Instance.UpdateAmmoDisplay(_currentAmmo, _ammoPerMagazine, _currentMagazines);
+        MainDisplay.Instance.UpdateReloadingMessage(_isReloading);
         SubscribeInputs(true);
     }
 

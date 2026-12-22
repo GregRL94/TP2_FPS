@@ -12,6 +12,7 @@ public class GunRevolver : GunBase
             _nextFireTimer = 1f / _fireRate;
             _currentAmmo--;
             Debug.Log($"Current Ammo: {_currentAmmo}");
+            MainDisplay.Instance.UpdateAmmoDisplay(_currentAmmo, _ammoPerMagazine, _currentMagazines);
         }
     }
 

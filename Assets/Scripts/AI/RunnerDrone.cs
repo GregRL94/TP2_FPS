@@ -49,8 +49,9 @@ public class RunnerDrone : MonoBehaviour, IDamageable
 
     private bool LineOfSightCheck(Transform target, out Transform playerTransform)
     {
-        Vector3 directionToTarget = (target.position - transform.position).normalized;
-        float distanceToTarget = Vector3.Distance(transform.position, target.position);
+        Vector3 adjustedHeight = new Vector3(target.position.x, target.position.y + 1f, target.position.z);
+        Vector3 directionToTarget = (adjustedHeight - transform.position).normalized;
+        float distanceToTarget = Vector3.Distance(transform.position, adjustedHeight);
 
         if (Physics.Raycast(transform.position, directionToTarget, distanceToTarget, DetectionSettings.VisionObstacleMask))
         {
