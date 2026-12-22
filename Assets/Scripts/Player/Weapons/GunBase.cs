@@ -102,6 +102,7 @@ public class GunBase : MonoBehaviour
         }
 
         GameObject bullet = Instantiate(_bulletPrefab, _shootingPoint.position, rotation);
+        bullet.transform.SetParent(null); // Ensure the bullet is not parented to the gun
         IProjectile projectile = bullet.GetComponent<IProjectile>();
         if (projectile != null)
         {
@@ -112,6 +113,7 @@ public class GunBase : MonoBehaviour
     public void RestockMagazines(int magazines)
     {
         _currentMagazines = Mathf.Min(_currentMagazines + magazines, _maxMagazines);
+        Debug.Log($"Restocked magazines. Current Magazines: {_currentMagazines}");
     }
 
     protected virtual void SubscribeInputs(bool enable)

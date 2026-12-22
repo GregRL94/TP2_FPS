@@ -14,6 +14,7 @@ public class Wand : MonoBehaviour
     public Ward WardSpell;
 
     private InputSystem_Actions _inputActions;
+    public List<GunBase> Guns => _guns;
     private List<GunBase> _guns;
     private int _currentGunIndex = 0;
 
