@@ -29,10 +29,10 @@ public class BasicBullet : MonoBehaviour, IProjectile
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.CompareTag("Projectile")) { return; }
         if (other.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
             damageable.TakeDamage(_damage);
-            Destroy(gameObject);
         }
         Destroy(gameObject);
     }

@@ -9,8 +9,10 @@ public class DetectionSettings
     [field: SerializeField, Tooltip("Objects on these layers will block the enemy's vision.")] public LayerMask VisionObstacleMask { get; private set; }
 }
 
+[System.Serializable]
 public class TurretSettings
 {
+    [field: SerializeField, Tooltip("The turret's HP.")] public float Health { get; private set; }
     [field: SerializeField, Tooltip("The turret's fire rate.")] public float FireRate { get; private set; }
     [field: SerializeField, Tooltip("The turret's projectile prefab.")] public GameObject ProjectilePrefab { get; private set; }
     [field: SerializeField, Tooltip("The turret's projectile spawn point.")] public Transform ProjectileSpawnPoint { get; private set; }
@@ -19,7 +21,7 @@ public class TurretSettings
     [field: SerializeField, Tooltip("The turret's projectile lifetime.")] public float ProjectileLifetime { get; private set; }
 }
 
-public class Sentry : MonoBehaviour
+public class Sentry : MonoBehaviour, IDamageable
 {
     public DetectionSettings DetectionSettings = new DetectionSettings();
     public TurretSettings TurretSettings = new TurretSettings();
@@ -27,26 +29,25 @@ public class Sentry : MonoBehaviour
     private Transform _playerTransform;
     private float _nextFireTimer;
 
+    private float _currentHealth;
+
+    private void Start()
+    {
+        _currentHealth = TurretSettings.Health;
+    }
 
     // Update is called once per frame
     void Update()
     {
-        if (_playerTransform == null)
+        UpdateShootTimer();
+        if (!TryDetectPlayer(out _playerTransform))
         {
-            TryDetectPlayer(out _playerTransform);
+            _playerTransform = null;
             return;
         }
-
-        transform.LookAt(_playerTransform.position);
-        if (_nextFireTimer <= 0f)
-        {
-            Shoot();
-            _nextFireTimer = 1 / TurretSettings.FireRate;
-        }
-        else
-        {
-            _nextFireTimer -= Time.deltaTime;
-        }
+        Vector3 aimAt = new Vector3(_playerTransform.position.x, _playerTransform.position.y + 0.75f, _playerTransform.position.z);
+        transform.LookAt(aimAt);
+        Shoot();
     }
 
     private bool TryDetectPlayer(out Transform playerTransform)
@@ -80,8 +81,30 @@ public class Sentry : MonoBehaviour
 
     private void Shoot()
     {
+        if (_nextFireTimer > 0f)
+        {
+            return; // Still in cooldown, cannot shoot yet
+        }
         GameObject projectile = Instantiate(TurretSettings.ProjectilePrefab, TurretSettings.ProjectileSpawnPoint.position, TurretSettings.ProjectileSpawnPoint.rotation);
         projectile.transform.SetParent(null); // Detach the projectile from the turret
         projectile.GetComponent<IProjectile>().Initialize(TurretSettings.ProjectileSpeed, TurretSettings.ProjectileLifetime, TurretSettings.ProjectileDamage);
+        _nextFireTimer = 1 / TurretSettings.FireRate;
+    }
+
+    private void UpdateShootTimer()
+    {
+        if (_nextFireTimer > 0f)
+        {
+            _nextFireTimer -= Time.deltaTime;
+        }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        _currentHealth -= damage;
+        if (_currentHealth <= 0f)
+        {
+            Destroy(gameObject);
+        }
     }
 }
