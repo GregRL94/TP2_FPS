@@ -19,6 +19,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         _currentHealth += amount;
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
+        MainDisplay.Instance.UpdateHealthDisplay((int)_currentHealth);
         Debug.Log("Player healed " + amount + " health. Current health: " + _currentHealth);
     }
 
@@ -26,6 +27,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         _currentHealth -= damage;
         _currentHealth = Mathf.Clamp(_currentHealth, 0f, _maxHealth);
+        MainDisplay.Instance.UpdateHealthDisplay((int)_currentHealth);
         Debug.Log("Player took " + damage + " damage. Current health: " + _currentHealth);
 
         if (_isDead) { return; }
@@ -50,6 +52,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         // Wait for the specified delay before triggering game over
         yield return new WaitForSeconds(_gameOverDelay);
         // Trigger game over (you can implement your own game over logic here)
-        //GameOver();
+        GameManager.Instance.GameOver();
     }
 }

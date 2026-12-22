@@ -103,7 +103,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 26701eaa51e84b44fbe4a3267f47fcab, type: 2}
+  - {fileID: 2100000, guid: dd29df47e5b76b5458466f675671227f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -186,7 +186,7 @@ MonoBehaviour:
   _bulletPrefab: {fileID: 6775721723563934802, guid: 93bc7ba7400831f4ab634c112f68ac5c, type: 3}
   _bulletLifetime: 0.5
   _bulletSpeed: 20
-  _bulletDamage: 1
+  _bulletDamage: 2
   _pelletsPerShot: 10
 --- !u!114 &9191373920501563301
 MonoBehaviour:
@@ -209,7 +209,7 @@ MonoBehaviour:
   _bulletPrefab: {fileID: 6775721723563934802, guid: 93bc7ba7400831f4ab634c112f68ac5c, type: 3}
   _bulletLifetime: 2
   _bulletSpeed: 30
-  _bulletDamage: 1
+  _bulletDamage: 1.5
 --- !u!114 &2282925680547088790
 MonoBehaviour:
   m_ObjectHideFlags: 0
